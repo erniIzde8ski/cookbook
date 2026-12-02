@@ -53,7 +53,7 @@
     }
 
     let r = [#raw-form#explainer]
-    (r, raw-mass_m)
+    (display: r, mass: raw-mass_m)
   }
 
   W.push(Substance(
@@ -93,14 +93,14 @@
       )[pill crusher]. Each pill weighs about 1.44 grams.],
   ))
 
-  W.sorted(key: ((_, z)) => -z.numerator / z.denominator)
+  W.sorted(key: s => -s.mass.numerator / s.mass.denominator)
 }
+
 
 #let grams-per-serving = {
-  let z = W.map(it => it.at(1)).reduce(Zlomek.add)
+  let z = W.map(it => it.mass).reduce(Zlomek.add)
   (z.numerator / z.denominator) / 1000
 }
-
 
 
 #Recipe(
@@ -109,12 +109,13 @@
     Apple flavor.],
   yield: [#SERVINGS liters\
     (\~#smartround(grams-per-serving)g dry mix per L)],
-  for (key, mg) in W {
-    let g = mg.numerator / mg.denominator / 1000
-    g *= SERVINGS
-    let digits = if g < 1 { 2 } else if g < 10 { 1 } else { 0 }
-    g = calc.round(g, digits: digits)
-    [- #g;g #key]
+  for subst in W {
+    let (display, mass-mg) = (subst.display, subst.mass)
+    let mass-g = mass-mg.numerator / mass-mg.denominator / 1000
+    mass-g *= SERVINGS
+    let digits = if mass-g < 1 { 2 } else if mass-g < 10 { 1 } else { 0 }
+    mass-g = calc.round(mass-g, digits: digits)
+    [- #mass-g;g #display]
   },
 )[
   + BLEND powderized ingredients together.
