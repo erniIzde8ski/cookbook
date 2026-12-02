@@ -14,5 +14,6 @@
 #import "/std/size-mult.typ"
 #import "/std/utils.typ": is-truthy
 #import "/std/utils.typ": smartround
+#import "/std/utils.typ": round-sig
 
 #import "ext.typ"

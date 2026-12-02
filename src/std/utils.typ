@@ -39,4 +39,23 @@
 #assert(has-numbering(heading(numbering: "1.")[foo]))
 
 
-#let smartround(f) = calc.round(f, digits: if f < 1 { 2 } else if f < 10 { 1 } else { 0 })
+#import calc: round
+
+
+#let round-sig(x, figs) = {
+  if x == 0 { return x }
+  let m = calc.floor(calc.log(calc.abs(x)))
+  let d = figs - 1 - m
+  calc.round(x, digits: d)
+}
+#assert(round-sig(1343, 2) == 1300)
+#assert(round-sig(1.23, 2) == 1.2)
+
+#let smartround(x, strength: 2) = {
+  let n = strength
+  if x > 1000 { n += 1 }
+  round-sig(x, n)
+}
+
+#assert(smartround(134.3) == 130)
+#assert(smartround(134.3, strength: 3) == 134)
