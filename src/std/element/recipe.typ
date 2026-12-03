@@ -47,7 +47,7 @@
         show: align.with(right)
         show: smallcaps
         set text(
-          font: ("Ysabeau", "Source Sans Pro", "Bitstream Vera Sans"),
+          font: ("Ysabeau", "Source Sans 3", "Bitstream Vera Sans"),
           tracking: 0.06em,
         )
         text(fill: red.lighten(95%), weight: 900)[YIELD:~~]
