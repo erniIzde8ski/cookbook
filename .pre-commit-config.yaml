@@ -44,10 +44,19 @@ repos:
     hooks:
       - id: doit
         name: doit
-        description: "Run builds & tests"
+        description: "Builds"
         entry: doit
         language: python
         always_run: true # doit has its own DAG, no worries
         additional_dependencies: *python-dependencies
         pass_filenames: false
-        language_version: ">=3.15"
+        language_version: &python-version ">=3.15"
+      - id: pytest
+        name: pytest
+        description: "Tests"
+        entry: pytest
+        language: python
+        always_run: true
+        additional_dependencies: *python-dependencies
+        pass_filenames: false
+        language_version: *python-version
