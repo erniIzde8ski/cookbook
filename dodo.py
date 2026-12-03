@@ -260,14 +260,21 @@ def cmdaction(*args: str | Path) -> CmdAction:
     return result
 
 
-def _generate_flat_index(root: Path) -> Iterator[str]:
+def path_sort_key(path: Path):
+    left: tuple[str, ...] = (*path.parts[:-1], path.stem)
+    right: tuple[str, ...] = tuple(path.suffixes)
+
+    return (left, right)
+
+
+def generate_flat_index(root: Path) -> Iterator[str]:
     files: list[str] = []
-    for path in sorted(root.iterdir()):
+    for path in sorted(root.iterdir(), key=path_sort_key):
         if path.name.startswith(".") or path.name.startswith("_"):
             continue
         if path.is_dir():
             yield path.name + "/"
-            for child in _generate_flat_index(path):
+            for child in generate_flat_index(path):
                 yield f"{path.name}/{child}"
         elif path.is_file() and path.suffix == ".typ":
             files.append(path.name)
@@ -275,7 +282,7 @@ def _generate_flat_index(root: Path) -> Iterator[str]:
 
 
 def _build_index(index: Path):
-    paths = list(_generate_flat_index(index.parent))
+    paths = list(generate_flat_index(index.parent))
     with open(index, "w") as file:
         yaml.dump(paths, file)
 
@@ -330,6 +337,7 @@ def task_build_indices() -> TaskGenerator:
 
         yield Subtask(
             name=name,
+            basename="build_index",
             actions=[partial(_build_index, path)],
             targets=(path,),
             uptodate=[result_dep(f"check_index:{name}")],
