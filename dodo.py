@@ -83,6 +83,7 @@ LIBRARIES = ALL_SOURCES - VARIANTS
 
 
 FONT_PATHS = list(map(Path, (os.environ.get("TYPST_FONT_PATHS") or "").split(os.pathsep)))
+FONT_PATHS.append(Path("/usr/share/fonts/"))
 FONT_PATHS.append(Path("/usr/share/texmf-dist/fonts/opentype"))
 os.environ["TYPST_FONT_PATHS"] = os.pathsep.join(
     path.as_posix() for path in FONT_PATHS if path.exists()
