@@ -1,6 +1,7 @@
 # cookbook
 
-A cookbook written in Typst. [Downloads updated daily here.](https://github.com/ernieIzde8ski/cookbook/releases/tag/latest)
+A cookbook written in Typst.
+[Downloads updated daily here.](https://github.com/ernieIzde8ski/cookbook/releases/tag/latest)
 
 ## Development
 
@@ -27,8 +28,8 @@ xi texlive-core ttf-bitstream-vera twemoji
 ```
 
 You will need to set the formatter to `typstyle`, `lineLength=90`, prose
-wrapping, and `/path/to/checkout/src/` base directory. I find it works better
-in Neovim than in VSCode, for whatever reason.
+wrapping, and `/path/to/checkout/src/` base directory. I find it works better in
+Neovim than in VSCode, for whatever reason.
 
 Setup:
 
