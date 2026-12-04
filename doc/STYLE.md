@@ -1,53 +1,62 @@
 # Styleguide
 
-I have a somewhat idiosyncratic writing style. It is ever evolving; this
-document is intended to document the ways in which I prefer to write.
+I have an odd writing style. It ever changes; this document sets forth how I
+write.
 
-In the spirit of not forcing the reader to scroll thru this entire document, the
-most important principle to take away is that I love the concept of English as a
-"pure" & simple Germanic language. I love archaicisms, affix-free phrasings,
-compound nouns, and Germanic root words, and I don't appreciate Latin phrasings.
-Some examples:
+**TL;DR**: I prefer English with "pure", simple, and Germanic constructs:
+EME-era archaisms, affix-free words, compound nouns, & Germanic root words. I
+dislike Latin phrasings. Examples:
 
-- archaicisms & simplifications: prefer
+- Archaisms & simplifactions: prefer
   [`harass` (noun sense)](https://en.wiktionary.org/wiki/harass#Noun) over
   `harassment`
-- compound nouns: prefer `highschool` over `high school`
+- Compound nouns: prefer `highschool` over `high school`
 - Germanic roots: prefer `root word` to `etymon`, when possible (see:
-  [On word choice](#on-word-choice))
+  [On wording](#on-wording))
 
 ## On ignoring everything I just said
 
-Apply few if any rules from this document to code itself. Code is by & large
-written in standard English; it quickly becomes just as confusing to write code
-in EME as it is to mix & match variable names with Russian text. Most of the
-guidelines in this document are thus limited to prose.
+Apply few (if any) rules from this document to code. Code is by & large written
+in English; mixing EME influence into code can be confusing. These rules are
+mostly for prose.
+
+## On brevity
+
+Keep prose brief. Prefer short sentences and direct phrasings; cut needless
+words.
+
+## On wording
+
+This part was titled "On
+[`wordstock`](https://en.wiktionary.org/wiki/wordstock#English)" at first. I
+renamed it "On wording", for `wordstock` is closer to `lexicon` or `vocabulary`
+than `diction`. So, when we need to express a particular idea, we cannot always
+swap in a purely Germanic phrase.
+
+No word has the exact same reach in every setting, so a substitute may fit one
+use but not another.
+
+On the other hand, words like `rede` are great: though they are less
+intelligible to the modern reader (hah) than `advice` or `counsel`, they are
+archaic & wholly Germanic.
+
+Possible substitutes:
+
+| Avoid …                 | Prefer …                 |
+| ----------------------- | ------------------------ |
+| `archaicism`            | `archaism`               |
+| `diction`               | `wording`, `word choice` |
+| `etymon`                | `root word`              |
+| `everything`            | `all`                    |
+| `high school`           | `highschool`             |
+| `simplifications`       | `simplifactions`         |
+| `vocabulary`, `lexicon` | `wordstock`              |
 
 ## On typographical marks
 
 ### References
 
-Place footnotes, citations, and other similarly styled references **after**
-other typographical marks. [^1]
+Place footnotes, citations, and like references **after** other typographical
+marks. Place a space before the footnote mark. [^1]
 
 [^1]: like this!
-
-## On word choice
-
-This subsection was originally titled "On
-[wordstock](https://en.wiktionary.org/wiki/wordstock#English)". It was renamed
-to `word choice`, for `wordstock` is more synonymous to `lexicon` or
-`vocabulary` than it is to `diction`. Thus, we cannot _always_ swap a purely
-Germanic phrase in.
-
-On the other hand, words like rede are great: they're not quite as obvious to
-the modern reader (hah) as "advice" or "counsel", but they're archaic & wholly
-Germanic.
-
-An imperfect reference for some possible alternatives:
-
-| Avoid …                 | in favor of …              |
-| ----------------------- | -------------------------- |
-| `diction`               | `wordstock`, `word choice` |
-| `vocabulary`, `lexicon` | `wordstock`                |
-| `etymon`                | `root word`                |
