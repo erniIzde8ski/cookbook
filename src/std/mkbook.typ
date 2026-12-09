@@ -55,7 +55,7 @@
   import "./format.typ": format-document
 
   set document(
-    author: config.author,
+    author: config.author.full-name,
     title: config.title,
   )
 

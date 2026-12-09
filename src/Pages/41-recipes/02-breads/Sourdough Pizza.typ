@@ -1,12 +1,14 @@
 #import "/prelude.typ": *
+#import "/Pages/31-advice.typ" as advice
 
 #show: Recipe.with(title: "Sourdough Pizza", description: [
 
   This is a thick, chewy sourdough pizza. See the original recipe
   here:~https://www.thedivinechef.com/post/quick-sourdough-pizza.
 
-  *Warning:* This recipe is a @adv_hydration[high-hydration] recipe. Attempt at your own
-  peril.
+  *Warning:* This recipe is a #{
+    if advice.visible [@adv_hydration[high-hydration]] else [high-hydration]
+  } recipe. Attempt at your own peril.
 ])[
   Dough:
   - 240 grams (1 cup), active sourdough starter (100% hydration)

@@ -1,11 +1,32 @@
 #import "/prelude.typ": *
 
+#let release-visible = false
+#let visible = release-visible or config.debug-mode
+
+#show: body => {
+  if visible { body }
+}
+
 = Broad Advice
 
 It should be possible to prepare any recipe in this cookbook without needing to read this
 section. If that is your intent, jump directly to @recipes. The following advice will be
 useful instead for experimentation.
 
+
+#if config.debug-mode [
+  #import config: author
+  #let prn = author.pronouns
+
+  #if not release-visible [== DO NOT READ ANY OF THE ADVICE IN ANY OF THIS CHAPTER, AND ESPECIALLY DO NOT TAKE IT TO HEART]
+
+  For whatever reason, #author.forename has shared a developer copy of the cookbook with
+  you; it is a work-in-progress. #{
+    if not release-visible [Currently, #prn.subjective has hidden this whole chapter from
+      the release build of the cookbook. It is advised that you go no further.] else [Read
+      this chapter at your own peril.]
+  }
+]
 
 == Rice
 

@@ -16,5 +16,14 @@
 }
 #let debug-mode = not release-mode
 
-#let author = if release-mode { "Ernie Izdebski" } else { "Erni Izdebski" }
+#let author = {
+  import "std/Pronoun.typ"
+  let M = (
+    forename: if release-mode { "Ernie" } else { "Erni" },
+    surname: "Izdebski",
+    pronouns: if release-mode { Pronoun.N_f } else { Pronoun.F },
+  )
+  M.full-name = M.forename + " " + M.surname
+  M
+}
 #let title = "Cookbook 2"
