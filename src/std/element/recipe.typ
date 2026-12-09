@@ -72,7 +72,9 @@
           cite(lbl, form: "full")
         }
       }
-    } else { refs }
+    } else {
+      refs
+    }
   }
 }
 
@@ -113,9 +115,13 @@
   }
 
   if panel-width == auto {
-    panel-width = if ingredients == none { 0% } else if steps == none {
+    panel-width = if ingredients == none {
+      0%
+    } else if steps == none {
       if yield == none { 100% } else { 75% }
-    } else { 36% }
+    } else {
+      36%
+    }
   }
 
   if type(refs) == Label {

@@ -5,7 +5,9 @@
 #let PREHEAT(obj: none, temperature: none, unit: "F", space: _fn.pause-spacer) = {
   let nearest-five(n) = calc.round-to-multiple(n, 5)
 
-  let (celsius, fahrenheit) = if temperature == none { (none, none) } else if (
+  let (celsius, fahrenheit) = if temperature == none {
+    (none, none)
+  } else if (
     type(temperature) in (int, float)
   ) {
     if unit == "F" {

@@ -2,7 +2,11 @@
 
 #let release-mode = {
   let val = _I.at("mode", default: "debug")
-  if val == "release" { true } else if val == "debug" { false } else {
+  if val == "release" {
+    true
+  } else if val == "debug" {
+    false
+  } else {
     panic(
       `input argument 'mode' must be either "debug" or "release"; received "`.text
         + val
