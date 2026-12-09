@@ -52,9 +52,8 @@
 #assert(round-sig(1.23, 2) == 1.2)
 
 #let smartround(x, strength: 2) = {
-  let n = strength
-  if x > 1000 { n += 1 }
-  round-sig(x, n)
+  if x > 1000 { strength += 1 }
+  round-sig(x, strength)
 }
 
 #assert(smartround(134.3) == 130)

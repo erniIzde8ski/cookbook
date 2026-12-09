@@ -11,15 +11,16 @@
 }
 
 
-#let smartround-grams(m) = {
+#let smartround-grams(m, strength: auto) = {
+  let smartround = smartround
+  if strength != auto {
+    smartround = smartround.with(strength: strength)
+  }
   let m = dezlomek(m)
   if m < 1.0 { [#smartround(m * 1000);mg] } else if m < 2500 {
     [#smartround(m);g]
   } else [#smartround(m / 1000);kg]
 }
-
-
-#let smartround-mg(m) = smartround-grams(dezlomek(m) / 1000)
 
 
 #let recipe(
@@ -40,11 +41,8 @@
     sugar-free = sugar-form not in ("table sugar", "fructose", "glucose")
   }
 
-  let W = {
-    let W = ()
-
+  let S = {
     let Z = Zlomek
-    let round = calc.round.with(digits: 0)
 
     let Substance(
       element,
@@ -59,106 +57,99 @@
         Z.new(container-mass)
       }
 
-      // element (g) versus fluid (ℓ)
+      // element (g) / fluid (ℓ)
       let elem-water-ratio = Z.new(elem-mg-per-fluid-mℓ)
       // element (g) versus its raw form (g)
       let elem-raw-ratio = Z.new(elem-mg-per-raw-mg)
 
       // Raw element (g) / fluid (ℓ)
-      let raw-mass = Z.div(elem-water-ratio, elem-raw-ratio)
+      let raw-grams-per-liter = Z.div(elem-water-ratio, elem-raw-ratio)
       // Raw element (mg) / fluid (ℓ)
-      let raw-mass_m = Z.mult(raw-mass, 1000)
+      let raw-mg-per-liter = Z.mult(raw-grams-per-liter, 1000)
 
       let explainer = if include-footnote {
-        let elem-mass_d = smartround-grams(elem-water-ratio)
-        let raw-mass_d = smartround-grams(raw-mass)
-        let elem-mass_d = smartround-grams(elem-raw-ratio)
+        let elem-per-liter = smartround-grams(elem-water-ratio)
+        let raw-per-liter = smartround-grams(raw-grams-per-liter)
+        let elem-per-raw-gram = smartround-grams(elem-raw-ratio)
         fn({
-          [This makes for about #elem-mass_d of #element (#raw-mass_d raw substance) per
-            liter, assumingly roughly #elem-mass_d of #element per gram of #raw-form.]
+          [This makes for about #elem-per-liter of #element (#raw-per-liter raw substance)
+            per liter, assuming roughly #elem-per-raw-gram of #element per gram of
+            #raw-form.]
           if product != none [\ Referenced product: #product]
         })
       }
       let display = [#raw-form#explainer]
 
       (
-        raw-mass: raw-mass_m,
+        raw: (
+          name: raw-form,
+          grams-per-liter: raw-grams-per-liter,
+          mg-per-liter: raw-mg-per-liter,
+        ),
         container-mass: container-mass,
-        name: (element: element, raw: raw-form),
         display: display,
       )
     }
 
-    W.push(Substance(
-      "sodium",
-      "table salt",
-      (430, 625),
-      (393, 1000),
-    ))
-
-    W.push(Substance(
-      "magnesium",
-      "lemon-flavored magnesium diglycinate",
-      (30, 625),
-      (250, 4500),
-      product: link(
-        "https://www.walgreens.com/store/c/walgreens-magnesium-glycinate-powder-lemon/ID=300455406-product",
-      )[Walgreens Magnesium Glycinate Powder Lemon],
-      container-mass: 227,
-    ))
-
-    W.push(Substance(
-      "calcium",
-      "calcium citrate",
-      (50, 625),
-      (500 * 18, 25950),
-      product: [#link(
-          "https://www.walgreens.com/store/c/walgreens-calcium-citrate-500-mg-tablets-(100-days)/ID=300437334-product",
-        )[Walgreens Calcium Citrate 500 mg Tablets], crushed into powder with their #link(
-          "https://www.walgreens.com/store/c/walgreens-pill-crusher/ID=prod6328102-product",
-        )[pill crusher]. Each pill weighs about 1.44 grams.],
-      container-mass: 200 * 1.44,
-    ))
-
-    let SUGARS = (
-      // TIL table sugar is sucrose, and it's sweeter than glucose
-      // This num8er is a wild estimate; real ranges that I don't understand are different
-      "table sugar": (150, 100),
-      "sucralose": (600, 1),
-    )
-    W.push(Substance(
-      "glucose-equivalent sweetness",
-      sugar-form,
-      // we want 31 grams of sugar in this shit lmfao
-      // honestly we could pro8a8ly have a little more too;
-      // Electrolit has stevia, and it is noticeably sweeter
-      (31 * 1000, 625),
-      SUGARS.at(sugar-form),
-      container-mass: 2500,
-    ))
-
-    W.sorted(key: s => -s.raw-mass.numerator / s.raw-mass.denominator)
+    (
+      Substance("sodium", "table salt", (430, 625), (393, 1000)),
+      Substance(
+        "magnesium",
+        "lemon-flavored magnesium diglycinate",
+        (30, 625),
+        (250, 4500),
+        product: link(
+          "https://www.walgreens.com/store/c/walgreens-magnesium-glycinate-powder-lemon/ID=300455406-product",
+        )[Walgreens Magnesium Glycinate Powder Lemon],
+        container-mass: 227,
+      ),
+      Substance(
+        "calcium",
+        "calcium citrate",
+        (50, 625),
+        (500 * 18, 25950),
+        product: [#link(
+            "https://www.walgreens.com/store/c/walgreens-calcium-citrate-500-mg-tablets-(100-days)/ID=300437334-product",
+          )[Walgreens Calcium Citrate 500 mg Tablets], crushed into powder with their
+          #link(
+            "https://www.walgreens.com/store/c/walgreens-pill-crusher/ID=prod6328102-product",
+          )[pill crusher]. Each pill weighs about 1.44 grams.],
+        container-mass: 200 * 1.44,
+      ),
+      Substance(
+        "glucose-equivalent sweetness",
+        sugar-form,
+        // we want 31 grams of sugar in this shit lmfao
+        // honestly we could pro8a8ly have a little more too;
+        // Electrolit has stevia, and it is noticeably sweeter
+        (31 * 1000, 625),
+        (
+          // TIL table sugar is sucrose, and it's sweeter than glucose
+          // This num8er is a wild estimate; real ranges that I don't understand are different
+          "table sugar": (150, 100),
+          "sucralose": (600, 1),
+        ).at(sugar-form),
+        container-mass: 2500,
+      ),
+    ).sorted(key: s => -dezlomek(s.raw.grams-per-liter))
   }
 
   let SERVINGS = {
     // "container-mass": the total mass of ingredients in each container I buy.
     // In other words, its a bottleneck.
 
-    let weights = W
+    let servings-per-container = S
       .filter(it => it.container-mass != none)
-      .map(it => {
-        let grams-per-serving = Zlomek.div(it.raw-mass, 1000)
-        let grams-per-container = it.container-mass
-        let servings = Zlomek.div(grams-per-container, grams-per-serving)
-        servings.numerator / servings.denominator
-      })
+      .map(it => Zlomek.div(it.container-mass, it.raw.grams-per-liter))
+      .map(dezlomek)
+      .reduce(calc.min)
 
-    calc.max(min-servings, weights.reduce(calc.min))
+    calc.max(min-servings, servings-per-container)
   }
 
   let grams-per-serving = {
-    let z = W.map(it => it.raw-mass).reduce(Zlomek.add)
-    (z.numerator / z.denominator) / 1000
+    let z = S.map(it => it.raw.grams-per-liter).reduce(Zlomek.add)
+    dezlomek(z)
   }
 
   Recipe(
@@ -177,13 +168,11 @@
       formulation. Inspired by Electrolit, Green Apple flavor.],
     yield: [#smartround(SERVINGS) liters (#smartround-grams(grams-per-serving * SERVINGS)
       dry mix)],
-    for subst in W {
-      let (display, mass-mg) = (subst.display, subst.raw-mass)
-      let mass-g = mass-mg.numerator / mass-mg.denominator / 1000
+    for subst in S {
+      let (display, mass-g-per-liter) = (subst.display, subst.raw.grams-per-liter)
+      let mass-g = mass-g-per-liter.numerator / mass-g-per-liter.denominator
       mass-g *= SERVINGS
-      mass-g = round-sig(mass-g, 3)
-
-      [- #mass-g;g #display]
+      [- #smartround-grams(mass-g, strength: 3) #display]
     },
   )[
     + BLEND powderized ingredients together.
@@ -201,13 +190,11 @@
       not feature potassium may thus prove helpful.
     ]
 
-    let sucralose = W.find(s => s.name.raw == "sucralose")
+    let sucralose = S.find(s => s.raw.name == "sucralose")
     if sucralose != none [
       #let round(x) = round-sig(x, 4)
       #let safetyLimit = 15
-      #let sucraloseMilligrams = (
-        sucralose.raw-mass.numerator / sucralose.raw-mass.denominator
-      )
+      #let sucraloseMilligrams = dezlomek(sucralose.raw.mg-per-liter)
       #let roundedMilligrams = round(sucraloseMilligrams)
       #let weightEstimate = 60
       #let safetyEstimate = weightEstimate * safetyLimit / sucraloseMilligrams
