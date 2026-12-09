@@ -1,6 +1,6 @@
 #import "/prelude.typ": *
 
-#Recipe(title: "Potato Slices", panel-width: 14.75em, yield: "~36 thin wedges")[
+#Recipe(title: "Potato Slices", yield: "~36 thin wedges")[
   - 450g potatoes, sliced #aside[3 medium]
 
   Sauce:

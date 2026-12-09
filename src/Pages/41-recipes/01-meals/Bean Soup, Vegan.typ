@@ -1,6 +1,6 @@
 #import "/prelude.typ": *
 
-#show: Recipe.with(title: "Bean Soup, Vegan", panel-width: 38%)[
+#show: Recipe.with(title: "Bean Soup, Vegan")[
   *Pre-Broth*
   - 115g celery #aside[1 cup]
   - 900g dried beans #aside[1 packet]

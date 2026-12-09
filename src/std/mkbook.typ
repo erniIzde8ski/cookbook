@@ -2,7 +2,7 @@
 
 
 // TODO: Add section headers
-#let mkpgheader(gap: 0.5em) = none
+#let mkpgheader(gap: 0.5em) = counter(footnote).update(0)
 
 
 #let mkpgfooter(gap: 0.5em) = context {

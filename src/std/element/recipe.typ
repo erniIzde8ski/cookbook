@@ -1,13 +1,15 @@
-#import "/ext.typ": meander
 #import "../palette.typ": *
 #let Label = label
+
+#let INGREDIENTS_PANEL_COLOR = luma(90%)
+#let INFO_PANEL_COLOR = baby-blue.darken(12%)
+
 #let _recipe(
   title,
   label,
   description,
   ingredients,
   yield,
-  panel-width,
   steps,
   refs,
 ) = {
@@ -24,56 +26,77 @@
     v(0.5em)
   }
 
-  meander.reflow({
-    import meander: *
+  let info-panel = if yield != none {
+    show: align.with(right)
+    show: box.with(width: 100%, fill: INFO_PANEL_COLOR)
+    show: smallcaps
+    set text(
+      font: ("Ysabeau", "Source Sans 3", "Bitstream Vera Sans"),
+      tracking: 0.06em,
+    )
+    text(fill: red.lighten(95%), weight: 900)[YIELD:~~]
+    yield
+  }
 
-    if ingredients != none {
-      placed(
-        top + left,
-        {
-          show: box.with(width: panel-width, fill: luma(90%))
-          show list: it => it + v(0.5em)
-          set text(size: 0.95em)
-          ingredients
-        }
-          + h(1em)
-          + v(0.5em),
-      )
-    }
-
-    if yield != none {
-      placed(top + right, {
-        show: box.with(width: 100% - panel-width - 1.5em, fill: baby-blue.darken(12%))
-        show: align.with(right)
-        show: smallcaps
-        set text(
-          font: ("Ysabeau", "Source Sans 3", "Bitstream Vera Sans"),
-          tracking: 0.06em,
-        )
-        text(fill: red.lighten(95%), weight: 900)[YIELD:~~]
-        yield
-      })
-    }
-
-    container()
-    content({
-      steps
+  let left = if ingredients != none {
+    box(width: 100%, fill: INGREDIENTS_PANEL_COLOR, {
+      show list: it => it + v(0.5em)
+      set text(size: 0.95em)
+      ingredients
     })
-  })
+  }
 
-  if refs != none {
-    [== References]
-    if type(refs) == array {
-      for lbl in refs {
-        parbreak()
-        if str(lbl).starts-with("R_") {
-          ref(lbl)
-        } else {
-          cite(lbl, form: "full")
+  let right = {
+    steps
+
+    if refs != none {
+      [== References]
+      if type(refs) == array {
+        for lbl in refs {
+          parbreak()
+          if str(lbl).starts-with("R_") {
+            ref(lbl)
+          } else {
+            cite(lbl, form: "full")
+          }
         }
+      } else {
+        refs
       }
+    }
+  }
+
+  context {
+    let small-page = {
+      // The screen area of iPad Minis are just over 200cm²,
+      // whereas letter-sized paper is 603cm², and a4-sized
+      // paper is 623cm².
+      let screen-area = page.width.cm() * page.height.cm()
+      screen-area < 300
+    }
+
+    if small-page {
+      info-panel
+      left
+      right
     } else {
-      refs
+      let left = {
+        if info-panel != none {
+          v(0.5em)
+        }
+        left
+      }
+      let right = {
+        info-panel
+        right
+      }
+
+      let columns = ((1fr, left), (2fr, right)).filter(c => c.at(1) != none)
+      if columns.len() > 0 {
+        let weights = columns.map(it => it.at(0))
+        let cells = columns.map(it => it.at(1))
+        grid(..cells, columns: weights, gutter: 0.1fr, inset: 0pt)
+      }
     }
   }
 }
@@ -85,7 +108,6 @@
   yield: none,
   refs: none,
   ..args,
-  panel-width: auto,
 ) = {
   let pos = args.pos().rev()
 
@@ -114,19 +136,9 @@
     yield = fmt("{} serving{}", yield, if yield == 1 { "" } else { "s" })
   }
 
-  if panel-width == auto {
-    panel-width = if ingredients == none {
-      0%
-    } else if steps == none {
-      if yield == none { 100% } else { 75% }
-    } else {
-      36%
-    }
-  }
-
   if type(refs) == Label {
     refs = (refs,)
   }
 
-  _recipe(title, label, description, ingredients, yield, panel-width, steps, refs)
+  _recipe(title, label, description, ingredients, yield, steps, refs)
 }

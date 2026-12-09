@@ -6,7 +6,6 @@
 #Recipe(
   title: "Agua de Jamaica",
   description: [Jamaica is apparently just a tisane. Who knew?],
-  panel-width: 12em,
   yield: [4ℓ],
 )[
   - 4ℓ fine-mesh grease keeper#Fn.grease-keeper #pause[\~1 gal.]

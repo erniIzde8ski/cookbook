@@ -6,7 +6,6 @@
     Quickly-prepared pizza with a thin crust. Adapted from a recipe by PJ
     Hamel:~https://www.kingarthurbaking.com/recipes/super-fast-thin-crust-pizza-dough-recipe
   ],
-  panel-width: 40%,
   yield: [1 large pizza],
 )[
   Dough:

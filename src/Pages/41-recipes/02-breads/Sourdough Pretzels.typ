@@ -1,6 +1,6 @@
 #import "/prelude.typ": *
 
-#Recipe(title: "Sourdough Pretzels", panel-width: 12.25em, yield: "10 pretzels", refs: (
+#Recipe(title: "Sourdough Pretzels", yield: "10 pretzels", refs: (
   <fob_sourdough-pretzels>,
   <kabt_roll-dough-improver>,
 ))[

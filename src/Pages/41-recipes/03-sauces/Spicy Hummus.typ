@@ -1,6 +1,6 @@
 #import "/prelude.typ": *
 
-#Recipe(title: "Spicy Hummus", panel-width: 45%)[
+#Recipe(title: "Spicy Hummus")[
   // TODO: metric
   - 1/4 cup tahini
   - 27g olive oil #aside[2 tbsp.]

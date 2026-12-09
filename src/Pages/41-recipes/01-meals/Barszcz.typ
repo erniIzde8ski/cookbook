@@ -7,7 +7,6 @@
 
 #show: Recipe.with(
   title: "Barszcz",
-  panel-width: 40%,
   description: [
     Red beet soup. Polish spelling. #footnote[Alternate names include: Борщ
       (:flag_ukr:/:flag_rus:), Borsch(t) (direct transliteration), Боршч (:flag_blr:),

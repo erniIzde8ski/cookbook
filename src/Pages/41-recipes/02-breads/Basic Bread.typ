@@ -4,7 +4,6 @@
   title: "Basic Bread",
   description: [A horrifically unappetizing loaf of basic, basic bread. Perfect for
     breadcrumbs.],
-  panel-width: 13em,
   yield: "1 loaf, 9\"×5\"",
   refs: <kair_breads>,
 )[
