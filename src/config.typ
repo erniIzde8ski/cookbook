@@ -19,7 +19,7 @@
 #let author = {
   import "std/Pronoun.typ"
   let M = (
-    forename: if release-mode { "Ernie" } else { "Erni" },
+    forename: "Erni",
     surname: "Izdebski",
     pronouns: if release-mode { Pronoun.N_f } else { Pronoun.F },
   )
